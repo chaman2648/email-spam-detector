@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Spam Detector - Oasis Infobyte</title>
+    <style>
+        /* साफ़ और सुंदर डिज़ाइन (CSS) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0F172A;
+            color: #E2E8F0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #1E293B;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+        }
+        h2 {
+            color: #F97316; /* टास्क 4 इमेज की तरह ऑरेंज थीम */
+            margin-top: 0;
+            text-align: center;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        p.subtitle {
+            color: #94A3B8;
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #94A3B8;
+            font-weight: 600;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            background-color: #0F172A;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            color: #F8FAFC;
+            font-size: 16px;
+            resize: none;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #F97316;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #F97316;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #EA580C;
+        }
+        .result-box {
+            margin-top: 24px;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            display: none; /* शुरुआत में छुपा रहेगा */
+        }
+        .spam {
+            background-color: #7F1D1D;
+            color: #FECACA;
+            border: 1px solid #991B1B;
+        }
+        .ham {
+            background-color: #064E3B;
+            color: #D1FAE5;
+            border: 1px solid #065F46;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Email Spam Detector</h2>
+        <p class="subtitle">Task 4: Machine Learning Concept using JavaScript</p>
+        
+        <label for="emailInput">Paste Email Content Here:</label>
+        <textarea id="emailInput" placeholder="Type or paste your email text here to check if it's spam..."></textarea>
+
+        <button onclick="detectSpam()">Analyze Email</button>
+
+        <div id="result" class="result-box"></div>
+    </div>
+
+    <script>
+        // डिक्शनरी: स्पैम ईमेल में अक्सर इस्तेमाल होने वाले शब्द
+        const spamKeywords = [
+            "win", "winner", "prize", "free", "money", "cash", "click here", 
+            "subscribe", "urgent", "lottery", "claim", "offer", "discount", 
+            "millions", "billions", "dollar", "crypto", "bitcoin", "investment",
+            "inherited", "bank account", "password", "verify", "card", "gift"
+        ];
+
+        function detectSpam() {
+            const emailText = document.getElementById('emailInput').value.trim().toLowerCase();
+            const resultBox = document.getElementById('result');
+
+            if (emailText === "") {
+                alert("Please enter some email content to analyze.");
+                return;
+            }
+
+            let spamScore = 0;
+            
+            // साधारण मैचिंग लॉजिक (Simulating ML Logic)
+            spamKeywords.forEach(word => {
+                if (emailText.includes(word)) {
+                    spamScore++;
+                }
+            });
+
+            // रिजल्ट दिखाने का लॉजिक
+            resultBox.style.display = "block";
+            
+            // अगर ईमेल में 2 या उससे ज़्यादा स्पैम शब्द मिलते हैं, तो वह SPAM है
+            if (spamScore >= 2) {
+                resultBox.className = "result-box spam";
+                resultBox.innerHTML = "🚨 Result: SPAM EMAIL Detected!";
+            } else {
+                resultBox.className = "result-box ham";
+                resultBox.innerHTML = "✅ Result: HAM (Safe/Normal Email)";
+            }
+        }
+    </script>
+
+</body>
+</html>
